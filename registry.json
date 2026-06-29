@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "onoo-ui-web",
-  "homepage": "https://github.com/onoo/onoo-ui-web",
+  "homepage": "https://github.com/onoo-kids/onoo-ui-web",
   "items": [
     {
       "name": "theme",

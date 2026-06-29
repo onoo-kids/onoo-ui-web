@@ -26,8 +26,8 @@ In a Next.js app with Tailwind v4 already set up:
 npx shadcn@latest init
 
 # add the theme first, then any components you want
-npx shadcn@latest add https://raw.githubusercontent.com/onoo/onoo-ui-web/main/public/r/theme.json
-npx shadcn@latest add https://raw.githubusercontent.com/onoo/onoo-ui-web/main/public/r/segmented-control.json
+npx shadcn@latest add https://raw.githubusercontent.com/onoo-kids/onoo-ui-web/main/public/r/theme.json
+npx shadcn@latest add https://raw.githubusercontent.com/onoo-kids/onoo-ui-web/main/public/r/segmented-control.json
 ```
 
 > Raw-GitHub URLs work out of the box once `public/r/*.json` is committed — **no hosting required**. If you later host the registry (Vercel / GitHub Pages), swap the host for nicer URLs.
@@ -39,7 +39,7 @@ Add to a consumer app's `components.json`:
 ```json
 {
   "registries": {
-    "@onoo": "https://raw.githubusercontent.com/onoo/onoo-ui-web/main/public/r/{name}.json"
+    "@onoo": "https://raw.githubusercontent.com/onoo-kids/onoo-ui-web/main/public/r/{name}.json"
   }
 }
 ```
