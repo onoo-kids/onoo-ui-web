@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented Control",
+  "description": "Tab/toggle with a sliding thumb — the onoo signature control.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/onoo/ui/segmented-control.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SegmentedItem {\n  value: string;\n  label: React.ReactNode;\n}\n\nexport interface SegmentedControlProps {\n  items: SegmentedItem[];\n  value: string;\n  onValueChange: (value: string) => void;\n  className?: string;\n}\n\n/**\n * Segmented control with a sliding thumb — the onoo signature tab/toggle.\n * The thumb is a single absolutely-positioned element that translates by\n * index, so switching feels like one continuous motion (easeOutQuint).\n */\nexport function SegmentedControl({\n  items,\n  value,\n  onValueChange,\n  className,\n}: SegmentedControlProps) {\n  const index = Math.max(\n    0,\n    items.findIndex((i) => i.value === value),\n  );\n\n  return (\n    <div\n      className={cn(\n        \"relative flex w-full rounded-full bg-zinc-200/60 p-1\",\n        className,\n      )}\n    >\n      <span\n        aria-hidden\n        className=\"absolute inset-y-1 left-1 rounded-full bg-white transition-transform duration-200 ease-[cubic-bezier(0.25,1,0.5,1)]\"\n        style={{\n          width: `calc((100% - 0.5rem) / ${items.length})`,\n          transform: `translateX(${index * 100}%)`,\n        }}\n      />\n      {items.map((item) => {\n        const active = item.value === value;\n        return (\n          <button\n            key={item.value}\n            type=\"button\"\n            onClick={() => onValueChange(item.value)}\n            aria-pressed={active}\n            className={cn(\n              \"relative z-10 flex-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200\",\n              active ? \"text-zinc-950\" : \"text-zinc-500 hover:text-zinc-700\",\n            )}\n          >\n            {item.label}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/segmented-control.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

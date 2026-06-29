@@ -1,0 +1,112 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "onoo-ui-web",
+  "homepage": "https://github.com/onoo/onoo-ui-web",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "onoo theme",
+      "description": "onoo design tokens: primary colour, surface tones, fonts and base rules. Add this first.",
+      "cssVars": {
+        "light": {
+          "background": "#f6f7f9",
+          "foreground": "#16181d"
+        },
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-primary": "#53b2ed",
+          "color-primary-hover": "#36a0e3",
+          "color-primary-foreground": "#ffffff",
+          "font-sans": "var(--font-geist-sans), system-ui, sans-serif",
+          "font-mono": "var(--font-geist-mono), monospace"
+        }
+      },
+      "css": {
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-sans)"
+        },
+        "@layer base": {
+          "button:not(:disabled), [role=\"button\"]:not([aria-disabled=\"true\"]), select:not(:disabled), input[type=\"checkbox\"]:not(:disabled), input[type=\"file\"]:not(:disabled)": {
+            "cursor": "pointer"
+          }
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Pill button with primary, secondary and ghost variants.",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/onoo/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Tab/toggle with a sliding thumb — the onoo signature control.",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/onoo/ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Switch toggle — primary when on, soft knob slide.",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/onoo/ui/toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Custom dropdown with flat trigger and elevated floating menu.",
+      "dependencies": ["@heroicons/react"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/onoo/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:ui",
+      "title": "Dropzone",
+      "description": "Dashed drag-and-drop file target that doubles as a picker.",
+      "dependencies": ["@heroicons/react"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/onoo/ui/dropzone.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropzone.tsx"
+        }
+      ]
+    }
+  ]
+}

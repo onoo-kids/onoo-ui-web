@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropzone",
+  "title": "Dropzone",
+  "description": "Dashed drag-and-drop file target that doubles as a picker.",
+  "dependencies": [
+    "@heroicons/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/onoo/ui/dropzone.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ArrowUpTrayIcon } from \"@heroicons/react/24/outline\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DropzoneProps {\n  onFiles: (files: File[]) => void;\n  accept?: string;\n  multiple?: boolean;\n  label?: string;\n  className?: string;\n}\n\n/**\n * Dashed drop target that doubles as a file picker. Tints to primary while a\n * drag is over it. Resets the input after each pick so the same file can be\n * chosen again.\n */\nexport function Dropzone({\n  onFiles,\n  accept,\n  multiple = false,\n  label = \"Select your files\",\n  className,\n}: DropzoneProps) {\n  const [dragging, setDragging] = React.useState(false);\n  const inputRef = React.useRef<HTMLInputElement>(null);\n\n  return (\n    <label\n      onDragOver={(e) => {\n        e.preventDefault();\n        setDragging(true);\n      }}\n      onDragLeave={() => setDragging(false)}\n      onDrop={(e) => {\n        e.preventDefault();\n        setDragging(false);\n        onFiles(Array.from(e.dataTransfer.files));\n      }}\n      className={cn(\n        \"flex h-32 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 transition-colors\",\n        dragging\n          ? \"border-primary bg-primary/5\"\n          : \"border-zinc-400 hover:bg-zinc-50\",\n        className,\n      )}\n    >\n      <ArrowUpTrayIcon\n        className={cn(\n          \"h-10 w-10 transition-colors\",\n          dragging ? \"text-primary\" : \"text-zinc-400 opacity-60\",\n        )}\n      />\n      <span\n        className={cn(\n          \"max-w-full truncate text-base\",\n          dragging ? \"text-primary\" : \"text-zinc-400\",\n        )}\n      >\n        {dragging ? \"Drop to upload\" : label}\n      </span>\n      <input\n        ref={inputRef}\n        type=\"file\"\n        accept={accept}\n        multiple={multiple}\n        className=\"hidden\"\n        onChange={(e) => {\n          onFiles(Array.from(e.target.files ?? []));\n          if (inputRef.current) inputRef.current.value = \"\";\n        }}\n      />\n    </label>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/dropzone.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

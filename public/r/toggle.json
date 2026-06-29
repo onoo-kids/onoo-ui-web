@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "Switch toggle — primary when on, soft knob slide.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/onoo/ui/toggle.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ToggleProps {\n  checked: boolean;\n  onCheckedChange: (checked: boolean) => void;\n  label?: React.ReactNode;\n  disabled?: boolean;\n  className?: string;\n}\n\n/** Switch toggle — primary when on, zinc track when off, soft knob slide. */\nexport function Toggle({\n  checked,\n  onCheckedChange,\n  label,\n  disabled,\n  className,\n}: ToggleProps) {\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      disabled={disabled}\n      onClick={() => onCheckedChange(!checked)}\n      className={cn(\n        \"inline-flex items-center gap-2 text-sm text-zinc-600 disabled:opacity-50\",\n        className,\n      )}\n    >\n      <span\n        className={cn(\n          \"relative h-5 w-9 rounded-full transition-colors\",\n          checked ? \"bg-primary\" : \"bg-zinc-300\",\n        )}\n      >\n        <span\n          className={cn(\n            \"absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white transition-transform duration-150 ease-out\",\n            checked ? \"translate-x-4\" : \"translate-x-0\",\n          )}\n        />\n      </span>\n      {label}\n    </button>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/toggle.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

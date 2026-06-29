@@ -1,0 +1,14 @@
+{
+  "name": "onoo-ui-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "onoo web design system — shadcn registry (tokens + components) shared across Next.js apps.",
+  "type": "module",
+  "scripts": {
+    "registry:build": "shadcn build",
+    "registry:serve": "npx serve public"
+  },
+  "devDependencies": {
+    "shadcn": "latest"
+  }
+}

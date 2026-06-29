@@ -1,0 +1,7 @@
+node_modules
+.DS_Store
+*.log
+
+# Build output is committed so raw-GitHub URLs work without hosting.
+# Comment the next line out if you'd rather build in CI on each deploy.
+# public/r

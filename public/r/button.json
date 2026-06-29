@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Pill button with primary, secondary and ghost variants.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/onoo/ui/button.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype Variant = \"primary\" | \"secondary\" | \"ghost\";\ntype Size = \"sm\" | \"md\";\n\nconst variants: Record<Variant, string> = {\n  primary: \"bg-primary text-primary-foreground hover:bg-primary-hover\",\n  secondary: \"bg-zinc-100 text-zinc-800 hover:bg-zinc-200/70\",\n  ghost: \"text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900\",\n};\n\nconst sizes: Record<Size, string> = {\n  sm: \"px-3 py-1.5 text-sm\",\n  md: \"px-4 py-2.5 text-sm\",\n};\n\nexport interface ButtonProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: Variant;\n  size?: Size;\n}\n\n/**\n * Pill button — the onoo primary action. Soft press (active:scale), no shadow,\n * tone-only secondary/ghost variants.\n */\nexport function Button({\n  className,\n  variant = \"primary\",\n  size = \"md\",\n  type = \"button\",\n  ...props\n}: ButtonProps) {\n  return (\n    <button\n      type={type}\n      className={cn(\n        \"inline-flex items-center justify-center gap-1.5 rounded-full font-semibold transition duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50\",\n        variants[variant],\n        sizes[size],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/button.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
